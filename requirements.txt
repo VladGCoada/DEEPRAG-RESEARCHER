@@ -1,0 +1,9 @@
+langchain
+langchain-community
+langchain-chroma        # Vector DB (Local & fast)
+langchain-huggingface   # Free, high-quality local embeddings
+langchain-openai          # Fast LLM inference (or use langchain-openai)
+sentence-transformers   # Required for HuggingFace embeddings
+python-dotenv           # Managing secrets
+chromadb                # The DB engine
+rank_bm25               # For Hybrid Search (Keyword matching)

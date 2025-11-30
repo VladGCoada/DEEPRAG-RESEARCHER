@@ -1,0 +1,30 @@
+# src/ingestion.py
+import os
+from langchain_huggingface import HuggingFaceEmbeddings
+
+def get_embeddings():
+    # employing a high-performance open-source model
+    model_name = "sentence-transformers/all-mpnet-base-v2"
+    model_kwargs = {'device': 'cpu'} # Change to 'cuda' if you have NVIDIA GPU setup
+    encode_kwargs = {'normalize_embeddings': True}
+    
+    return HuggingFaceEmbeddings(
+        model_name=model_name,
+        model_kwargs=model_kwargs,
+        encode_kwargs=encode_kwargs
+    )
+    from langchain_chroma import Chroma
+from langchain_community.document_loaders import JSONLoader # Or TextLoader
+# Assuming your data is JSON. If list of strings, we handle differently.
+
+def create_vector_db(docs):
+    embedding_function = get_embeddings()
+    
+    # This saves the DB to your hard drive (persistence)
+    db = Chroma.from_documents(
+        documents=docs,
+        embedding=embedding_function,
+        persist_directory="./chroma_db"
+    )
+    print(f"Saved {len(docs)} chunks to ChromaDB.")
+    return db
